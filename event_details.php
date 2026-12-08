@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set('Asia/Kolkata');
 // Report Chapter 4.3: Event Details & Participant Registration Module
 require_once 'db_connect.php';
 

@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set('Asia/Kolkata');
 require_once 'db_connect.php';
 $sql = "SELECT * FROM events WHERE status = 'published' ORDER BY event_date ASC";
 $result = $conn->query($sql);
@@ -47,7 +48,7 @@ $result = $conn->query($sql);
                         </div>
                         <p class="event-desc"><?php $desc = htmlspecialchars($row['description']); echo strlen($desc) > 120 ? substr($desc, 0, 120) . '...' : $desc; ?></p>
                     </div>
-                    <a href="event_details.php?id=<?php echo (int)$row['event_id']; ?>" class="btn">View Details & Register</a>
+                    <a href="event_details.php?id=<?php echo (int)$row['event_id']; ?>" class="btn"><?php echo (time() >= strtotime($row['event_date'] . ' ' . $row['event_time'])) ? 'Registration Closed' : 'View Details & Register'; ?></a>
                 </div>
             <?php endwhile; ?>
         <?php else: ?>
